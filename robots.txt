@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lukasdonner.github.io/sheetpilot/sitemap.xml

@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trailing Drawdown Calculator for Prop Firms (EOD and Intraday) | SheetPilot</title><meta name="description" content="Free trailing drawdown calculator for funded futures accounts. See your failure level, room left and how much profit locks the drawdown."><link rel="canonical" href="https://lukasdonner.github.io/sheetpilot/trailing-drawdown-calculator/">
+<meta property="og:title" content="Trailing Drawdown Calculator for Prop Firms (EOD and Intraday) | SheetPilot"><meta property="og:description" content="Free trailing drawdown calculator for funded futures accounts. See your failure level, room left and how much profit locks the drawdown."><meta property="og:type" content="website"><meta property="og:url" content="https://lukasdonner.github.io/sheetpilot/trailing-drawdown-calculator/">
+<link rel="stylesheet" href="../style.css"></head><body>
+<header><div class="wrap"><a class="logo" href="../"><i></i>SheetPilot</a><nav><a href="../position-size-calculator/">Position size</a><a class="hide" href="../prop-firm-daily-loss-calculator/">Daily loss</a><a class="hide" href="../trailing-drawdown-calculator/">Drawdown</a><a href="../risk-of-ruin-calculator/">Risk of ruin</a></nav></div></header>
+<main class="wrap"><h1>Trailing Drawdown Calculator</h1><p class="lead">Where is your failure level right now? EOD, intraday and static drawdown, with lock level.</p>
+<div class="grid"><div class="card">
+<div class="row"><div><label>Starting balance ($)</label><input id="start" inputmode="decimal" value="50000"></div><div><label>Max drawdown ($)</label><input id="dd" inputmode="decimal" value="2500"></div></div>
+<label>Drawdown type</label><select id="type"><option value="eod">Trailing end-of-day (EOD)</option><option value="intra">Trailing intraday (from highest equity)</option><option value="static">Static (never moves)</option></select>
+<div class="row"><div><label>Highest balance / equity so far ($)</label><input id="high" inputmode="decimal" value="51800"></div><div><label>Current balance ($)</label><input id="cur" inputmode="decimal" value="50900"></div></div>
+<label>Drawdown stops trailing at (lock level)</label><select id="lock"><option value="start">Starting balance (most common)</option><option value="start100">Starting balance + $100</option><option value="none">Never locks</option></select>
+</div><div class="card"><div class="out">
+<div class="stat big" id="roombox"><span>Room left before failing</span><b id="room">–</b></div>
+<div class="stat"><span>Failure level</span><b id="lvl">–</b></div><div class="stat"><span>Locked?</span><b id="locked">–</b></div>
+<div class="stat"><span>Profit needed to lock</span><b id="tolock">–</b></div><div class="stat"><span>Room used</span><b id="usedp">–</b></div>
+</div><p class="note">EOD trailing updates only on the closing balance. Intraday trailing follows your highest open equity, including unrealized profit you gave back.</p></div></div>
+<h2>Trailing drawdown explained</h2><div class="faq">
+<p>With a <b>trailing drawdown</b>, your failure level moves up as your account makes new highs. On a $50,000 account with $2,500 trailing drawdown, the floor starts at $47,500. If you close a day at $51,000, the floor becomes $48,500. Most futures prop firms stop trailing once the floor reaches the starting balance, so after +$2,500 the floor locks at $50,000.</p>
+<p>The trap: intraday trailing counts unrealized profit. A trade that runs +$800 and comes back to breakeven has moved your floor up by $800. Track it per account in the Prop Firm Tracker spreadsheet.</p></div>
+<h2>Tools for traders who want to stop guessing</h2>
+<p class="lead" style="font-size:16px">Free calculators are a start. These spreadsheets and TradingView indicators do it for every trade, automatically.</p>
+<div class="prods"><a class="card prod" href="https://www.etsy.com/listing/4619393944" target="_blank" rel="noopener"><img loading="lazy" src="https://i.etsystatic.com/68988054/r/il/094789/8981085864/il_fullxfull.8981085864_f78v.jpg" alt="Prop Firm Tracker Spreadsheet"><div><h4>Prop Firm Tracker Spreadsheet</h4><p>Up to 12 accounts, daily loss + trailing drawdown, payouts.</p></div></a><a class="card prod" href="https://www.etsy.com/listing/4629731772" target="_blank" rel="noopener"><img loading="lazy" src="https://i.etsystatic.com/68988054/r/il/eb2108/8981071100/il_fullxfull.8981071100_bzvm.jpg" alt="Daily Loss Guard for TradingView"><div><h4>Daily Loss Guard for TradingView</h4><p>Shows your exact loss-limit price on the chart.</p></div></a><a class="card prod" href="https://www.etsy.com/listing/4612143477" target="_blank" rel="noopener"><img loading="lazy" src="https://i.etsystatic.com/68988054/r/il/63aeed/8981085646/il_fullxfull.8981085646_n63r.jpg" alt="Trading Journal Spreadsheet"><div><h4>Trading Journal Spreadsheet</h4><p>Dashboard, P&L calendar, mistakes that cost you money.</p></div></a></div>
+<p><a class="cta" href="https://www.etsy.com/shop/SheetPilotByLukas" target="_blank" rel="noopener">See all SheetPilot tools on Etsy</a></p>
+</main><footer><div class="wrap">SheetPilot by Lukas. Free trading calculators. Educational tools only, not financial advice. Check your prop firm's exact rules before trading.</div></footer>
+<script>
+const $=id=>document.getElementById(id);const v=id=>parseFloat(String($(id).value).replace(',', '.'))||0;
+const f=(x,d=2)=>isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));
+function calc(){const st=v('start'),dd=v('dd'),hi=Math.max(v('high'),st),cur=v('cur'),t=$('type').value,lk=$('lock').value;
+let lvl;if(t=='static')lvl=st-dd;else{lvl=hi-dd;const cap=lk=='start'?st:lk=='start100'?st+100:Infinity;lvl=Math.min(lvl,cap)}
+const locked=t!='static'&&lk!='none'&&lvl>=(lk=='start'?st:st+100);const room=cur-lvl;
+$('lvl').textContent='$'+f(lvl,0);$('room').textContent='$'+f(Math.max(0,room),0);$('locked').textContent=t=='static'?'Static':locked?'Yes':'No';
+const need=(lk=='none'||t=='static')?null:(lk=='start'?st:st+100)+dd-hi;$('tolock').textContent=need==null?'–':need<=0?'Locked':'$'+f(need,0);
+$('usedp').textContent=f(Math.min(100,Math.max(0,(dd-room)/dd*100)),0)+'%';$('roombox').className='stat big '+(room<dd*0.3?'warn':'')}
+calc();</script></body></html>

@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Position Size Calculator for Futures, Forex and Stocks | SheetPilot</title><meta name="description" content="Free position size calculator for stocks, forex lots and futures contracts (ES, MES, NQ, MNQ, CL, GC). Enter account, risk % and stop to get exact size."><link rel="canonical" href="https://lukasdonner.github.io/sheetpilot/position-size-calculator/">
+<meta property="og:title" content="Position Size Calculator for Futures, Forex and Stocks | SheetPilot"><meta property="og:description" content="Free position size calculator for stocks, forex lots and futures contracts (ES, MES, NQ, MNQ, CL, GC). Enter account, risk % and stop to get exact size."><meta property="og:type" content="website"><meta property="og:url" content="https://lukasdonner.github.io/sheetpilot/position-size-calculator/">
+<link rel="stylesheet" href="../style.css"></head><body>
+<header><div class="wrap"><a class="logo" href="../"><i></i>SheetPilot</a><nav><a href="../position-size-calculator/">Position size</a><a class="hide" href="../prop-firm-daily-loss-calculator/">Daily loss</a><a class="hide" href="../trailing-drawdown-calculator/">Drawdown</a><a href="../risk-of-ruin-calculator/">Risk of ruin</a></nav></div></header>
+<main class="wrap"><h1>Position Size Calculator</h1><p class="lead">Exact shares, lots or contracts for your risk. Stocks, forex, crypto and futures including micros (MES, MNQ, MGC, MCL).</p>
+<div class="grid"><div class="card">
+<label>Instrument</label><select id="ins"><option value="0">Stocks / ETFs (shares)</option><option value="1">Forex standard lot (pips, USD quote)</option><option value="2">Forex JPY pairs (pips)</option><option value="3">ES S&P 500 E-mini</option><option value="4">MES Micro S&P</option><option value="5">NQ Nasdaq E-mini</option><option value="6" selected>MNQ Micro Nasdaq</option><option value="7">YM Dow E-mini</option><option value="8">MYM Micro Dow</option><option value="9">RTY Russell E-mini</option><option value="10">M2K Micro Russell</option><option value="11">CL Crude Oil</option><option value="12">MCL Micro Crude</option><option value="13">GC Gold</option><option value="14">MGC Micro Gold</option><option value="15">6E Euro FX</option><option value="16">Crypto (coins/units)</option></select>
+<div class="row"><div><label>Account balance ($)</label><input id="bal" inputmode="decimal" value="50000"></div><div><label>Risk per trade (%)</label><input id="risk" inputmode="decimal" value="0.5"></div></div>
+<div class="row"><div><label>Entry price</label><input id="en" inputmode="decimal" value="21500"></div><div><label>Stop loss price</label><input id="sl" inputmode="decimal" value="21480"></div></div>
+<div class="row"><div><label>Take profit price (optional)</label><input id="tp" inputmode="decimal" value="21540"></div><div><label>Commission per contract/lot round trip ($)</label><input id="com" inputmode="decimal" value="0"></div></div>
+</div><div class="card"><div class="out">
+<div class="stat big"><span id="unitlbl">Position size</span><b id="size">–</b></div>
+<div class="stat"><span>Money at risk</span><b id="mrisk">–</b></div><div class="stat"><span>Stop distance</span><b id="dist">–</b></div>
+<div class="stat"><span>Actual risk %</span><b id="arisk">–</b></div><div class="stat"><span>Reward : risk</span><b id="rr">–</b></div>
+<div class="stat"><span>Profit at target</span><b id="prof">–</b></div><div class="stat"><span>Risk per 1 unit</span><b id="per">–</b></div>
+</div><p class="note" id="hint"></p></div></div>
+<h2>How the position size is calculated</h2><div class="faq">
+<p><b>Position size = (account × risk %) ÷ (stop distance × value per point)</b>. For futures the stop distance is counted in ticks and multiplied by the tick value of the contract (for example MNQ = $0.50 per 0.25 tick, NQ = $5.00). For forex, one pip on a standard lot is about $10 for USD-quoted pairs. Sizes are always rounded <b>down</b>, so you never risk more than you planned.</p>
+<p><b>Why 0.25% to 1%?</b> With 1% risk, ten losses in a row cost about 9.6% of the account. With 3%, the same streak costs 26%. Prop firm daily loss limits are often 2% to 5%, so most funded traders risk 0.25% to 1% per trade.</p></div>
+<h2>Tools for traders who want to stop guessing</h2>
+<p class="lead" style="font-size:16px">Free calculators are a start. These spreadsheets and TradingView indicators do it for every trade, automatically.</p>
+<div class="prods"><a class="card prod" href="https://www.etsy.com/listing/4630481673" target="_blank" rel="noopener"><img loading="lazy" src="https://i.etsystatic.com/68988054/r/il/0ba699/8981086098/il_fullxfull.8981086098_qhuj.jpg" alt="Position Size Calculator Spreadsheet"><div><h4>Position Size Calculator Spreadsheet</h4><p>Every instrument, prop firm rules check. Google Sheets + Excel.</p></div></a><a class="card prod" href="https://www.etsy.com/listing/4619393944" target="_blank" rel="noopener"><img loading="lazy" src="https://i.etsystatic.com/68988054/r/il/094789/8981085864/il_fullxfull.8981085864_f78v.jpg" alt="Prop Firm Tracker Spreadsheet"><div><h4>Prop Firm Tracker Spreadsheet</h4><p>Up to 12 accounts, daily loss + trailing drawdown, payouts.</p></div></a><a class="card prod" href="https://www.etsy.com/listing/4612143477" target="_blank" rel="noopener"><img loading="lazy" src="https://i.etsystatic.com/68988054/r/il/63aeed/8981085646/il_fullxfull.8981085646_n63r.jpg" alt="Trading Journal Spreadsheet"><div><h4>Trading Journal Spreadsheet</h4><p>Dashboard, P&L calendar, mistakes that cost you money.</p></div></a></div>
+<p><a class="cta" href="https://www.etsy.com/shop/SheetPilotByLukas" target="_blank" rel="noopener">See all SheetPilot tools on Etsy</a></p>
+</main><footer><div class="wrap">SheetPilot by Lukas. Free trading calculators. Educational tools only, not financial advice. Check your prop firm's exact rules before trading.</div></footer>
+<script>
+const $=id=>document.getElementById(id);const v=id=>parseFloat(String($(id).value).replace(',', '.'))||0;
+const f=(x,d=2)=>isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));
+const I=[["Stocks / ETFs (shares)", "stock", 0, 0], ["Forex standard lot (pips, USD quote)", "fx", 0.0001, 10], ["Forex JPY pairs (pips)", "fxjpy", 0.01, 6.666666666666667], ["ES S&P 500 E-mini", "fut", 0.25, 12.5], ["MES Micro S&P", "fut", 0.25, 1.25], ["NQ Nasdaq E-mini", "fut", 0.25, 5], ["MNQ Micro Nasdaq", "fut", 0.25, 0.5], ["YM Dow E-mini", "fut", 1, 5], ["MYM Micro Dow", "fut", 1, 0.5], ["RTY Russell E-mini", "fut", 0.1, 5], ["M2K Micro Russell", "fut", 0.1, 0.5], ["CL Crude Oil", "fut", 0.01, 10], ["MCL Micro Crude", "fut", 0.01, 1], ["GC Gold", "fut", 0.1, 10], ["MGC Micro Gold", "fut", 0.1, 1], ["6E Euro FX", "fut", 5e-05, 6.25], ["Crypto (coins/units)", "crypto", 0, 0]];
+function calc(){const [n,t,tick,tv]=I[$('ins').value];const bal=v('bal'),r=v('risk'),en=v('en'),sl=v('sl'),tp=v('tp'),com=v('com');
+const money=bal*r/100,d=Math.abs(en-sl);let per,unit,sz,dist;
+if(t=='stock'||t=='crypto'){per=d;unit=t=='stock'?'shares':'units';dist=f(d,t=='crypto'?4:2)+' per unit'}
+else if(t=='fx'||t=='fxjpy'){const pips=d/tick;per=pips*tv;unit='lots';dist=f(pips,1)+' pips'}
+else{const ticks=d/tick;per=ticks*tv;unit='contracts';dist=f(ticks,0)+' ticks ('+f(d,2)+' pts)'}
+per+=com;
+if(t=='fx'||t=='fxjpy'){sz=Math.floor(money/per*100)/100}else if(t=='crypto'){sz=Math.floor(money/per*10000)/10000}else{sz=Math.floor(money/per)}
+const real=sz*per;$('unitlbl').textContent='Position size ('+unit+')';$('size').textContent=d>0?f(sz,(t=='fx'||t=='fxjpy')?2:t=='crypto'?4:0)+' '+unit:'–';
+$('mrisk').textContent='$'+f(money);$('dist').textContent=d>0?dist:'–';$('arisk').textContent=d>0?f(real/bal*100)+'%':'–';
+const rr=tp?Math.abs(tp-en)/d:0;$('rr').textContent=tp&&d?f(rr)+' R':'–';$('prof').textContent=tp&&d?'$'+f(real*rr):'–';$('per').textContent=d?'$'+f(per):'–';
+$('hint').textContent=sz<1&&t=='fut'?'Your stop is too wide for this risk: even 1 contract risks more than planned. Use the micro contract or a tighter stop.':'Rounded down so you never risk more than planned.'}
+calc();</script></body></html>

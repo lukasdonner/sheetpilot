@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Risk of Ruin Calculator for Traders (Monte Carlo) | SheetPilot</title><meta name="description" content="Free risk of ruin and drawdown calculator. Enter win rate, average win in R and risk per trade to see expectancy, losing streaks and chance of blowing a prop challenge."><link rel="canonical" href="https://lukasdonner.github.io/sheetpilot/risk-of-ruin-calculator/">
+<meta property="og:title" content="Risk of Ruin Calculator for Traders (Monte Carlo) | SheetPilot"><meta property="og:description" content="Free risk of ruin and drawdown calculator. Enter win rate, average win in R and risk per trade to see expectancy, losing streaks and chance of blowing a prop challenge."><meta property="og:type" content="website"><meta property="og:url" content="https://lukasdonner.github.io/sheetpilot/risk-of-ruin-calculator/">
+<link rel="stylesheet" href="../style.css"></head><body>
+<header><div class="wrap"><a class="logo" href="../"><i></i>SheetPilot</a><nav><a href="../position-size-calculator/">Position size</a><a class="hide" href="../prop-firm-daily-loss-calculator/">Daily loss</a><a class="hide" href="../trailing-drawdown-calculator/">Drawdown</a><a href="../risk-of-ruin-calculator/">Risk of ruin</a></nav></div></header>
+<main class="wrap"><h1>Risk of Ruin Calculator</h1><p class="lead">Can your strategy survive a normal losing streak? Expectancy, drawdown and chance of failing, from 4,000 simulated runs.</p>
+<div class="grid"><div class="card">
+<div class="row"><div><label>Win rate (%)</label><input id="wr" inputmode="decimal" value="45"></div><div><label>Average win (R)</label><input id="aw" inputmode="decimal" value="1.8"></div></div>
+<div class="row"><div><label>Risk per trade (%)</label><input id="rk" inputmode="decimal" value="1"></div><div><label>Number of trades</label><input id="n" inputmode="decimal" value="100"></div></div>
+<label>"Ruin" means a drawdown of (%)</label><input id="ruin" inputmode="decimal" value="10">
+</div><div class="card"><div class="out">
+<div class="stat big" id="exbox"><span>Expectancy per trade</span><b id="ex">–</b></div>
+<div class="stat"><span>Chance to hit ruin</span><b id="por">–</b></div><div class="stat"><span>Median max drawdown</span><b id="mdd">–</b></div>
+<div class="stat"><span>Likely longest losing streak</span><b id="ls">–</b></div><div class="stat"><span>Median return</span><b id="ret">–</b></div>
+<div class="stat"><span>Break-even win rate</span><b id="be">–</b></div><div class="stat"><span>Profit factor</span><b id="pf">–</b></div>
+</div><p class="note">Based on 4,000 simulated trade sequences (Monte Carlo). Results change slightly on each run.</p></div></div>
+<h2>What risk of ruin means</h2><div class="faq">
+<p><b>Risk of ruin</b> is the chance that a normal losing streak takes your account down to a level you cannot accept, for example the 10% max drawdown of a prop firm challenge. It depends on three things: win rate, average win in R, and how much you risk per trade.</p>
+<p>A strategy with positive expectancy can still fail a challenge if the risk per trade is too high. Try 2% risk above, then 0.5%. Test your real numbers from your own trades with the Backtesting Spreadsheet.</p></div>
+<h2>Tools for traders who want to stop guessing</h2>
+<p class="lead" style="font-size:16px">Free calculators are a start. These spreadsheets and TradingView indicators do it for every trade, automatically.</p>
+<div class="prods"><a class="card prod" href="https://www.etsy.com/listing/4634317867" target="_blank" rel="noopener"><img loading="lazy" src="https://i.etsystatic.com/68988054/r/il/1f3ff2/9044675367/il_fullxfull.9044675367_6qve.jpg" alt="Backtesting Spreadsheet Pro"><div><h4>Backtesting Spreadsheet Pro</h4><p>Expectancy, edge verdict, target optimizer, risk simulator.</p></div></a><a class="card prod" href="https://www.etsy.com/listing/4634321902" target="_blank" rel="noopener"><img loading="lazy" src="https://i.etsystatic.com/68988054/r/il/1194ba/8996857538/il_fullxfull.8996857538_6pya.jpg" alt="Trading Plan Template"><div><h4>Trading Plan Template</h4><p>Filled-in example, rules, risk limits, cheat sheet.</p></div></a><a class="card prod" href="https://www.etsy.com/listing/4612143477" target="_blank" rel="noopener"><img loading="lazy" src="https://i.etsystatic.com/68988054/r/il/63aeed/8981085646/il_fullxfull.8981085646_n63r.jpg" alt="Trading Journal Spreadsheet"><div><h4>Trading Journal Spreadsheet</h4><p>Dashboard, P&L calendar, mistakes that cost you money.</p></div></a></div>
+<p><a class="cta" href="https://www.etsy.com/shop/SheetPilotByLukas" target="_blank" rel="noopener">See all SheetPilot tools on Etsy</a></p>
+</main><footer><div class="wrap">SheetPilot by Lukas. Free trading calculators. Educational tools only, not financial advice. Check your prop firm's exact rules before trading.</div></footer>
+<script>
+const $=id=>document.getElementById(id);const v=id=>parseFloat(String($(id).value).replace(',', '.'))||0;
+const f=(x,d=2)=>isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));
+function calc(){const p=v('wr')/100,w=v('aw'),r=v('rk')/100,n=Math.min(2000,Math.max(1,Math.round(v('n')))),ruin=v('ruin')/100;
+const ex=p*w-(1-p);$('ex').textContent=(ex>=0?'+':'')+f(ex)+' R';$('exbox').className='stat big '+(ex<0?'warn':'');
+$('be').textContent=f(100/(1+w),1)+'%';$('pf').textContent=p<1?f(p*w/(1-p)):'∞';
+const S=4000;let ru=0,dds=[],rets=[],lss=[];for(let s=0;s<S;s++){let eq=1,pk=1,mdd=0,hit=false,st=0,mx=0;for(let i=0;i<n;i++){if(Math.random()<p){eq*=1+r*w;st=0}else{eq*=1-r;st++;if(st>mx)mx=st}
+if(eq>pk)pk=eq;const dd=1-eq/pk;if(dd>mdd)mdd=dd;if(!hit&&1-eq/1>=ruin)hit=true}if(hit)ru++;dds.push(mdd);rets.push(eq-1);lss.push(mx)}
+const med=a=>{a.sort((x,y)=>x-y);return a[a.length>>1]};$('por').textContent=f(ru/S*100,1)+'%';$('por').parentNode.className='stat '+(ru/S>0.2?'warn':'ok');
+$('mdd').textContent=f(med(dds)*100,1)+'%';$('ret').textContent=f(med(rets)*100,1)+'%';$('ls').textContent=med(lss)+' trades'}
+calc();</script></body></html>

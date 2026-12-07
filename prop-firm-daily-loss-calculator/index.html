@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prop Firm Daily Loss Limit Calculator (FTMO style, futures) | SheetPilot</title><meta name="description" content="Free daily loss limit calculator for prop firm challenges. See how much you can still lose today, your breach balance, and whether your next trade fits."><link rel="canonical" href="https://lukasdonner.github.io/sheetpilot/prop-firm-daily-loss-calculator/">
+<meta property="og:title" content="Prop Firm Daily Loss Limit Calculator (FTMO style, futures) | SheetPilot"><meta property="og:description" content="Free daily loss limit calculator for prop firm challenges. See how much you can still lose today, your breach balance, and whether your next trade fits."><meta property="og:type" content="website"><meta property="og:url" content="https://lukasdonner.github.io/sheetpilot/prop-firm-daily-loss-calculator/">
+<link rel="stylesheet" href="../style.css"></head><body>
+<header><div class="wrap"><a class="logo" href="../"><i></i>SheetPilot</a><nav><a href="../position-size-calculator/">Position size</a><a class="hide" href="../prop-firm-daily-loss-calculator/">Daily loss</a><a class="hide" href="../trailing-drawdown-calculator/">Drawdown</a><a href="../risk-of-ruin-calculator/">Risk of ruin</a></nav></div></header>
+<main class="wrap"><h1>Prop Firm Daily Loss Calculator</h1><p class="lead">How much can you still lose today before you break the rule? Includes open trade risk and a safety buffer.</p>
+<div class="grid"><div class="card">
+<div class="row"><div><label>Account size ($)</label><input id="acc" inputmode="decimal" value="100000"></div><div><label>Daily loss limit</label><input id="lim" inputmode="decimal" value="5"></div></div>
+<label>Limit is in</label><select id="unit"><option value="pct">% of account size</option><option value="usd">dollars</option></select>
+<label>Daily limit is measured from</label><select id="base"><option value="start">Start-of-day balance</option><option value="init">Initial account size</option><option value="eq">Start-of-day equity (incl. open trades)</option></select>
+<div class="row"><div><label>Start-of-day balance ($)</label><input id="sod" inputmode="decimal" value="101200"></div><div><label>Closed P&amp;L today ($)</label><input id="pnl" inputmode="decimal" value="-1300"></div></div>
+<div class="row"><div><label>Open risk to stop ($)</label><input id="open" inputmode="decimal" value="400"></div><div><label>Safety buffer (%)</label><input id="buf" inputmode="decimal" value="20"></div></div>
+</div><div class="card"><div class="out">
+<div class="stat big" id="leftbox"><span>You can still lose today</span><b id="left">–</b></div>
+<div class="stat"><span>Daily limit</span><b id="limusd">–</b></div><div class="stat"><span>Breach balance</span><b id="floor">–</b></div>
+<div class="stat"><span>Used so far</span><b id="used">–</b></div><div class="stat"><span>Left with buffer</span><b id="safe">–</b></div>
+<div class="stat"><span>If stop hits, used</span><b id="ifstop">–</b></div><div class="stat"><span>Status</span><b id="st">–</b></div>
+</div><p class="note">Buffer keeps you away from the hard limit (slippage, commissions, spread widening).</p></div></div>
+<h2>How prop firm daily loss limits work</h2><div class="faq">
+<p>Most prop firms set a <b>daily loss limit</b> of 2% to 5%. The key detail is what it is measured from. Many forex firms use the <b>start-of-day balance</b> or equity at server midnight, so yesterday's profit raises today's floor. Some futures firms use a fixed dollar amount from the start-of-day balance. Open (unrealized) losses usually count.</p>
+<p>The safest habit: before every trade, check that <b>closed loss today + risk of the new trade</b> stays below your limit minus a buffer. That is exactly what the Daily Loss Guard indicator draws on your TradingView chart.</p></div>
+<h2>Tools for traders who want to stop guessing</h2>
+<p class="lead" style="font-size:16px">Free calculators are a start. These spreadsheets and TradingView indicators do it for every trade, automatically.</p>
+<div class="prods"><a class="card prod" href="https://www.etsy.com/listing/4629731772" target="_blank" rel="noopener"><img loading="lazy" src="https://i.etsystatic.com/68988054/r/il/eb2108/8981071100/il_fullxfull.8981071100_bzvm.jpg" alt="Daily Loss Guard for TradingView"><div><h4>Daily Loss Guard for TradingView</h4><p>Shows your exact loss-limit price on the chart.</p></div></a><a class="card prod" href="https://www.etsy.com/listing/4619393944" target="_blank" rel="noopener"><img loading="lazy" src="https://i.etsystatic.com/68988054/r/il/094789/8981085864/il_fullxfull.8981085864_f78v.jpg" alt="Prop Firm Tracker Spreadsheet"><div><h4>Prop Firm Tracker Spreadsheet</h4><p>Up to 12 accounts, daily loss + trailing drawdown, payouts.</p></div></a><a class="card prod" href="https://www.etsy.com/listing/4630481673" target="_blank" rel="noopener"><img loading="lazy" src="https://i.etsystatic.com/68988054/r/il/0ba699/8981086098/il_fullxfull.8981086098_qhuj.jpg" alt="Position Size Calculator Spreadsheet"><div><h4>Position Size Calculator Spreadsheet</h4><p>Every instrument, prop firm rules check. Google Sheets + Excel.</p></div></a></div>
+<p><a class="cta" href="https://www.etsy.com/shop/SheetPilotByLukas" target="_blank" rel="noopener">See all SheetPilot tools on Etsy</a></p>
+</main><footer><div class="wrap">SheetPilot by Lukas. Free trading calculators. Educational tools only, not financial advice. Check your prop firm's exact rules before trading.</div></footer>
+<script>
+const $=id=>document.getElementById(id);const v=id=>parseFloat(String($(id).value).replace(',', '.'))||0;
+const f=(x,d=2)=>isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));
+function calc(){const acc=v('acc'),lim=v('lim'),sod=v('sod'),pnl=v('pnl'),open=v('open'),buf=v('buf');
+const limusd=$('unit').value=='pct'?acc*lim/100:lim;const b=$('base').value;const ref=b=='init'?acc:sod;const floor=ref-limusd;
+const now=sod+pnl;const left=now-floor;const used=-pnl;const safe=left-limusd*buf/100;const after=left-open;
+$('limusd').textContent='$'+f(limusd,0);$('floor').textContent='$'+f(floor,0);$('used').textContent='$'+f(Math.max(0,used),0)+' ('+f(Math.max(0,used)/limusd*100,0)+'%)';
+$('left').textContent='$'+f(Math.max(0,left),0);$('safe').textContent='$'+f(Math.max(0,safe),0);$('ifstop').textContent=f((limusd-after)/limusd*100,0)+'%';
+let s='OK',c='ok';if(left<=0){s='BREACHED';c='warn'}else if(after<=0){s='Trade would breach';c='warn'}else if(safe-open<=0){s='Inside buffer';c='warn'}
+$('st').textContent=s;$('st').parentNode.className='stat '+c;$('leftbox').className='stat big '+(left<=limusd*0.3?'warn':'')}
+calc();</script></body></html>
