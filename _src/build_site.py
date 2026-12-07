@@ -151,7 +151,7 @@ $('left').textContent='$'+f(Math.max(0,left),0);$('safe').textContent='$'+f(Math
 let s='OK',c='ok';if(left<=0){s='BREACHED';c='warn'}else if(after<=0){s='Trade would breach';c='warn'}else if(safe-open<=0){s='Inside buffer';c='warn'}
 $('st').textContent=s;$('st').parentNode.className='stat '+c;$('leftbox').className='stat big '+(left<=limusd*0.3?'warn':'')}
 calc();'''
-page('prop-firm-daily-loss-calculator/','Prop Firm Daily Loss Limit Calculator (FTMO style, futures) | SheetPilot',
+page('prop-firm-daily-loss-calculator/','Prop Firm Daily Loss Limit Calculator | SheetPilot',
  'Free daily loss limit calculator for prop firm challenges. See how much you can still lose today, your breach balance, and whether your next trade fits.',
  'Prop Firm Daily Loss Calculator','How much can you still lose today before you break the rule? Includes open trade risk and a safety buffer.',body,js,('loss','prop','calc'))
 # ---------- Trailing drawdown
