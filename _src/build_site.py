@@ -2,7 +2,7 @@ import os, json
 R='/home/user/sheetpilot'
 BASE='https://lukasdonner.github.io/sheetpilot/'
 ETSY='https://www.etsy.com/listing/'
-SHOP='https://www.etsy.com/shop/SheetPilotByLukas'
+SHOP='https://sheetpilotbylukas.etsy.com'
 IMG={k:v for k,v in [
  ('calc','https://i.etsystatic.com/68988054/r/il/0ba699/8981086098/il_fullxfull.8981086098_qhuj.jpg'),
  ('prop','https://i.etsystatic.com/68988054/r/il/094789/8981085864/il_fullxfull.8981085864_f78v.jpg'),
